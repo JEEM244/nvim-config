@@ -2,8 +2,6 @@
 Abrir Cyber-Lounge | <leader>L
 Abrir guía personal | <leader>?
 Mostrar menú de atajos | <leader>k
-Buscar atajos | :Cheatsheet
-Editar chuleta de búsqueda | :CheatsheetEdit
 Guardar archivo | <leader>w
 Salir de Neovim | <leader>Q
 
@@ -12,37 +10,60 @@ Buscar archivos | <leader>ff
 Buscar texto del proyecto | <leader>fg
 Buscar buffers abiertos | <leader>fb
 Archivos recientes | <leader>fr
+Buscar comandos | <leader>fc
 Abrir o cerrar explorador | <leader>e
 Enfocar explorador | <leader>o
 
 ## Buffers @buffers
-Siguiente buffer | <Tab>
-Buffer anterior | <S-Tab>
-Cerrar buffer | <leader>bd
-Fijar o desfijar buffer | <leader>bp
+Siguiente archivo | <Tab>
+Archivo anterior | <S-Tab>
+Cerrar archivo actual | <leader>bd
+Fijar o soltar archivo | <leader>bp
 
 ## Ventanas @windows
 Dividir verticalmente | <leader>sv
 Dividir horizontalmente | <leader>sh
+Igualar tamaños | <leader>se
+Cerrar división | <leader>sx
 Moverse entre ventanas | <C-h> / <C-j> / <C-k> / <C-l>
 
 ## Terminal @terminal
 Terminal flotante | <leader>t
-Terminal horizontal | <leader>th
-Terminal vertical | <leader>tv
+Terminal inferior | <leader>th
+Terminal lateral | <leader>tv
 Salir del modo terminal | <Esc><Esc>
 
 ## Código y LSP @lsp
 Ir a definición | gd
-Ver documentación | K
+Ir a declaración | gD
 Buscar referencias | gr
+Ver implementaciones | gi
+Ver documentación | K
 Renombrar símbolo | <leader>rn
-Acción de código | <leader>ca
-Mostrar diagnóstico | <leader>d
-Diagnóstico anterior o siguiente | [d / ]d
+Acciones de código | <leader>ca
+Formatear código | <leader>cf
+Detalle del diagnóstico | <leader>d
+Diagnóstico anterior / siguiente | [d / ]d
+
+## Problemas y TODO @ide
+Panel de problemas | <leader>xx
+Problemas del archivo | <leader>xX
+Símbolos del archivo | <leader>cs
+Referencias y definiciones | <leader>cl
+Buscar TODO, FIXME y BUG | <leader>st
+Comentar línea / selección | <leader>/
+
+## Depuración @dap
+Iniciar / continuar | <F5>
+Siguiente línea | <F10>
+Entrar en función | <F11>
+Salir de función | <F12>
+Punto de interrupción | <leader>db
+Panel de depuración | <leader>du
 
 ## Git @git
-Abrir interfaz Git | <leader>gg
+Abrir panel Git | <leader>gg
+Buscar archivos versionados | <leader>gf
 
 ## Lazy @plugins
 Abrir gestor de plugins | :Lazy
