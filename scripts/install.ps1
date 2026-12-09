@@ -34,7 +34,16 @@ $Plugins = @(
     @{ Name = "which-key.nvim"; Url = "https://github.com/folke/which-key.nvim.git" },
     @{ Name = "alpha-nvim"; Url = "https://github.com/goolord/alpha-nvim.git" },
     @{ Name = "gitsigns.nvim"; Url = "https://github.com/lewis6991/gitsigns.nvim.git" },
-    @{ Name = "neogit"; Url = "https://github.com/NeogitOrg/neogit.git" }
+    @{ Name = "neogit"; Url = "https://github.com/NeogitOrg/neogit.git" },
+    @{ Name = "trouble.nvim"; Url = "https://github.com/folke/trouble.nvim.git" },
+    @{ Name = "indent-blankline.nvim"; Url = "https://github.com/lukas-reineke/indent-blankline.nvim.git" },
+    @{ Name = "todo-comments.nvim"; Url = "https://github.com/folke/todo-comments.nvim.git" },
+    @{ Name = "nvim-colorizer.lua"; Url = "https://github.com/NvChad/nvim-colorizer.lua.git" },
+    @{ Name = "conform.nvim"; Url = "https://github.com/stevearc/conform.nvim.git" },
+    @{ Name = "nvim-dap"; Url = "https://github.com/mfussenegger/nvim-dap.git" },
+    @{ Name = "nvim-dap-ui"; Url = "https://github.com/rcarriga/nvim-dap-ui.git" },
+    @{ Name = "nvim-nio"; Url = "https://github.com/nvim-neotest/nvim-nio.git" },
+    @{ Name = "nvim-dap-virtual-text"; Url = "https://github.com/theHamsta/nvim-dap-virtual-text.git" },
 )
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
