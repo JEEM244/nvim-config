@@ -26,7 +26,7 @@ if ($VersionLine -notmatch 'NVIM v(\d+\.\d+\.\d+)') {
     throw "No se pudo identificar la versión de Neovim: $VersionLine"
 }
 $Version = [version]$Matches[1]
-if ($Version -lt [version]"0.11.3") {
+if ($Version -lt [version]"0.11.7") {
     throw "Se requiere Neovim 0.11.3 o superior. Detectado: $Version"
 }
 
