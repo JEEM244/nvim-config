@@ -1,5 +1,5 @@
--- Neovim configuration | JEEM244
--- Entry point. Keep this file small; modules live in lua/.
+-- Configuración de Neovim | JEEM244
+-- Punto de entrada. Los módulos viven dentro de lua/.
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
@@ -8,12 +8,13 @@ require("core.options")
 require("core.keymaps")
 require("core.autocmds")
 
--- Bootstrap de lazy.nvim
+-- Bootstrap idempotente de lazy.nvim.
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+local uv = vim.uv or vim.loop
 
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+if not uv.fs_stat(lazypath) then
     local lazyrepo = "https://github.com/folke/lazy.nvim.git"
-    local out = vim.fn.system({
+    local output = vim.fn.system({
         "git",
         "clone",
         "--filter=blob:none",
@@ -25,14 +26,12 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     if vim.v.shell_error ~= 0 then
         vim.api.nvim_echo({
             { "No se pudo instalar lazy.nvim:\n", "ErrorMsg" },
-            { out, "WarningMsg" },
+            { output, "WarningMsg" },
         }, true, {})
-        error("Bootstrap de lazy.nvim falló. Revisa Git y la conexión.")
+        error("Falló el bootstrap de lazy.nvim. Revisa Git y la conexión.")
     end
 end
 
--- Añade lazy.nvim al runtimepath antes de cargarlo.
+-- Añade lazy.nvim al runtimepath y carga las especificaciones Lua.
 vim.opt.rtp:prepend(lazypath)
-
--- En esta fase todavía no se declara ni migra ningún plugin.
-require("lazy").setup({})
+require("lazy").setup(require("plugins"))
