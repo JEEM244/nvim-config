@@ -27,6 +27,8 @@ if tree_ok then
         actions = { open_file = { quit_on_open = false, resize_window = true } },
     })
 
+    local tree_api = require("nvim-tree.api")
+
     -- Al iniciar, mostrar el proyecto; nunca abrir el dashboard automáticamente.
     local group = vim.api.nvim_create_augroup("JEEM244ProjectExplorer", { clear = true })
     vim.api.nvim_create_autocmd("VimEnter", {
@@ -35,9 +37,9 @@ if tree_ok then
         callback = function()
             vim.schedule(function()
                 if vim.fn.argc() > 0 then
-                    pcall(tree.api.tree.open, { find_file = true, focus = false })
+                    pcall(tree_api.tree.open, { find_file = true, focus = false })
                 else
-                    pcall(tree.api.tree.open, { focus = false })
+                    pcall(tree_api.tree.open, { focus = false })
                 end
             end)
         end,
