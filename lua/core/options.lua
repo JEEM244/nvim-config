@@ -31,6 +31,9 @@ opt.cmdheight = 1
 opt.pumheight = 12
 opt.splitkeep = "screen"
 opt.fillchars = { eob = " ", fold = " ", foldopen = "", foldclose = "" }
+opt.list = false
+opt.conceallevel = 0
+opt.confirm = true
 
 -- Windows-friendly shell selection.
 if vim.fn.has("win32") == 1 then
