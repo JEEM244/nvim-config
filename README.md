@@ -1,78 +1,91 @@
-# JEEM244 Neovim Configuration
+# JEEM244 — Neovim IDE
 
-A manually managed Neovim IDE environment for Windows, built with Lua and native package loading.
+Configuración de Neovim para Windows con enfoque de IDE: editor, explorador de proyecto, búsqueda, LSP, autocompletado, formateo, terminal, Git, diagnósticos y depuración. Los plugins se administran manualmente; no se usa Lazy.nvim.
 
-## Philosophy — Cyber-Lounge
+## Cómo se comporta al iniciar
 
-A calm, information-first workspace with a subtle cyberpunk identity.
+- **No abre una pantalla de bienvenida automáticamente.**
+- Abre el explorador del proyecto a la izquierda.
+- Si inicias Neovim con un archivo, ese archivo permanece abierto en el editor.
+- Si ejecutas Neovim sin argumentos, muestra el explorador del directorio actual para que elijas qué abrir.
+- Cyber-Lounge solo se abre cuando ejecutas `:Alpha` o pulsas `Espacio` y luego `L`.
 
-- **Soft dark theme:** Catppuccin Mocha, with Cyberdream as a fallback.
-- **Quiet interface:** compact statusline and buffer tabs without decorative file icons.
-- **On-demand help:** Which-key appears when using the leader key; diagnostics and help stay out of the way until requested.
-- **A deliberate lobby:** open the Cyber-Lounge with `Space L`; it does not replace the normal startup screen.
-- **Learning built in:** use `Space ?` for the personal cheatsheet and `Space k` for the keymap menu.
+Para abrir un proyecto desde PowerShell:
 
-## Features
+```powershell
+cd C:\ruta\de\tu\proyecto
+nvim .
+```
 
-- File explorer, Telescope fuzzy finder and integrated floating terminal.
-- LSP, completion, snippets, Treesitter and diagnostics.
-- Git signs and Neogit interface.
-- Manual plugin management; no Lazy.nvim.
-- PowerShell installer, updater and timestamped configuration backups.
+Para abrir un archivo concreto:
 
-## Requirements
+```powershell
+nvim .\src\archivo.js
+```
 
-- Neovim 0.10 or newer.
-- Git available in PATH.
-- PowerShell 7 recommended (Windows PowerShell 5.1 should also work).
-- Optional: ripgrep for Telescope live grep.
+## Herramientas incluidas
 
-## Install
+| Herramienta | Para qué sirve |
+| --- | --- |
+| NvimTree | Explorar carpetas y archivos del proyecto |
+| Telescope | Buscar archivos, texto, buffers y comandos |
+| LSP + Mason | Autocompletado inteligente, definiciones, referencias y errores |
+| nvim-cmp + LuaSnip | Sugerencias y snippets |
+| Conform | Formatear código con herramientas externas o LSP |
+| Trouble | Panel de errores, advertencias y símbolos |
+| Todo Comments | Encontrar TODO, FIXME, BUG y NOTE |
+| Indent Blankline | Guías visuales de indentación |
+| Colorizer | Previsualizar colores CSS |
+| ToggleTerm | Terminal integrada |
+| Gitsigns + Neogit | Cambios Git y panel de control |
+| nvim-dap + DAP UI | Interfaz de depuración; requiere un adaptador por lenguaje |
 
-Run from a PowerShell window:
+## Atajos principales
+
+La tecla líder es **Espacio**. Pulsa Espacio y espera un instante para ver el menú contextual en español.
+
+| Atajo | Acción |
+| --- | --- |
+| `Espacio e` | Mostrar / ocultar explorador |
+| `Espacio ff` | Buscar archivo |
+| `Espacio fg` | Buscar texto en el proyecto |
+| `Espacio fb` | Cambiar de archivo abierto |
+| `Espacio t` | Terminal flotante |
+| `Espacio xx` | Panel de errores |
+| `Espacio cs` | Símbolos del archivo |
+| `Espacio cf` | Formatear código |
+| `Espacio rn` | Renombrar símbolo |
+| `Espacio ca` | Acciones de código |
+| `Espacio gg` | Panel Git |
+| `Espacio ?` | Abrir la guía |
+| `Espacio L` | Abrir Cyber-Lounge |
+| `F5` | Iniciar / continuar depuración |
+| `F10` | Siguiente línea al depurar |
+| `F11` / `F12` | Entrar / salir de función |
+
+Consulta [cheatsheet.md](cheatsheet.md) para aprender a usar el editor desde cero.
+
+## Instalación y actualización
+
+Instalar desde PowerShell:
 
 ```powershell
 git clone https://github.com/JEEM244/nvim-config.git "$env:TEMP\nvim-config"
 & "$env:TEMP\nvim-config\scripts\install.ps1"
 ```
 
-The installer copies the configuration to `%LOCALAPPDATA%\nvim` and installs plugins as native packages under `site\pack\jeem\start`.
-
-To install plugins added in a later update, run the installer again. Existing plugin folders are left untouched.
-
-## Update
+Actualizar configuración y plugins:
 
 ```powershell
 & "$env:LOCALAPPDATA\nvim\scripts\update.ps1"
 ```
 
-The update script creates a timestamped backup before replacing configuration files and fast-forwarding installed plugins.
+El actualizador crea una copia de seguridad, descarga la configuración y actualiza los plugins existentes. También instala los plugins nuevos declarados en `scripts/install.ps1`.
 
-## Main shortcuts
+## Requisitos y notas
 
-| Key | Action |
-| --- | --- |
-| `Space e` | Toggle file explorer |
-| `Space ff` | Find files |
-| `Space fg` | Search project text |
-| `Space fb` | Find open buffers |
-| `Space t` | Floating terminal |
-| `Space L` | Open Cyber-Lounge |
-| `Space ?` | Open personal cheatsheet |
-| `Space k` | Show Which-key menu |
-| `Tab` / `Shift-Tab` | Next / previous buffer |
-| `gd` | Go to definition |
-| `K` | Hover documentation |
-| `Space ca` | Code action |
-| `Space rn` | Rename symbol |
-
-See [cheatsheet.md](cheatsheet.md) for the complete quick reference.
-
-## Project structure
-
-- `init.lua`: entry point.
-- `lua/core/`: editor options, keymaps and autocommands.
-- `lua/plugins/`: plugin configuration, grouped by purpose.
-- `scripts/`: installation, update and backup scripts.
-
-Plugins are intentionally cloned directly into Neovim's native package directory. Add or remove plugin repositories in `scripts/install.ps1`; configure them in `lua/plugins/`.
+- Neovim 0.11 recomendado (0.10 mantiene compatibilidad en la configuración LSP).
+- Git y PowerShell disponibles en PATH.
+- ripgrep recomendado para buscar texto con Telescope.
+- Los formateadores (Prettier, Stylua, Black, PHP-CS-Fixer y CSharpier) deben estar instalados para usarlos.
+- La depuración necesita configurar el adaptador DAP correspondiente al lenguaje.
