@@ -25,11 +25,12 @@ return {
                 pattern = {
                     "lua", "vim", "help", "query", "sh", "bash", "ps1",
                     "powershell", "html", "css", "javascript", "typescript",
-                    "typescriptreact", "json", "php", "python", "cs", "sql",
-                    "markdown",
+                    "typescriptreact", "javascriptreact", "json", "php",
+                    "python", "cs", "sql", "markdown",
                 },
                 callback = function(args)
                     pcall(vim.treesitter.start, args.buf)
+                    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
                 end,
             })
         end,
@@ -110,6 +111,7 @@ return {
     {
         "numToStr/Comment.nvim",
         event = { "BufReadPre", "BufNewFile" },
+        keys = { "gcc", "gc" },
         opts = {},
     },
 
@@ -169,9 +171,9 @@ return {
             require("mason-lspconfig").setup(opts)
 
             vim.diagnostic.config({
-                virtual_text = { spacing = 3, prefix = "●" },
+                virtual_text = false,
                 signs = true,
-                underline = true,
+                underline = false,
                 update_in_insert = false,
                 severity_sort = true,
                 float = { border = "rounded", source = "if_many" },
