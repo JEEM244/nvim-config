@@ -1,7 +1,6 @@
--- Plugins are installed as native packages in site/pack/jeem/start.
--- No plugin manager is used. Each plugin config is isolated in this folder.
-
+-- Plugins are manually installed in site/pack/jeem/start.
 require("plugins.ui")
 require("plugins.editor")
 require("plugins.coding")
+require("plugins.ide")
 require("plugins.git")
