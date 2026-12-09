@@ -74,7 +74,8 @@ if wk_ok then
         { "<leader>g", group = "Git" },
         { "<leader>s", group = "Splits" },
         { "<leader>t", group = "Terminal" },
-        { "<leader>?", desc = "Show keymap menu" },
+        { "<leader>?", desc = "Open personal cheatsheet" },
+        { "<leader>k", desc = "Show keymap menu" },
         { "<leader>L", desc = "Open Cyber-Lounge" },
     })
 end
