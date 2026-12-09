@@ -100,32 +100,40 @@ if mason_lsp_ok then
 end
 
 -- LSP configuration.
-local lspconfig_ok, lspconfig = pcall(require, "lspconfig")
-if lspconfig_ok then
-    local capabilities = vim.lsp.protocol.make_client_capabilities()
-    local cmp_lsp_ok, cmp_lsp = pcall(require, "cmp_nvim_lsp")
-    if cmp_lsp_ok then
-        capabilities = cmp_lsp.default_capabilities(capabilities)
-    end
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+local cmp_lsp_ok, cmp_lsp = pcall(require, "cmp_nvim_lsp")
+if cmp_lsp_ok then
+    capabilities = cmp_lsp.default_capabilities(capabilities)
+end
 
-    local servers = {
-        lua_ls = {},
-        pyright = {},
-        ts_ls = {},
-        html = {},
-        cssls = {},
-        jsonls = {},
-        intelephense = {},
-        powershell_es = {},
-    }
+local servers = {
+    lua_ls = {},
+    pyright = {},
+    ts_ls = {},
+    html = {},
+    cssls = {},
+    jsonls = {},
+    intelephense = {},
+    powershell_es = {},
+}
 
-    for server, config in pairs(servers) do
-        config.capabilities = capabilities
-        local ok_server, server_config = pcall(function()
-            return lspconfig[server]
-        end)
-        if ok_server and server_config then
-            server_config.setup(config)
+for server, config in pairs(servers) do
+    config.capabilities = capabilities
+
+    -- Neovim 0.11+: use the native LSP configuration API.
+    if vim.lsp.config and vim.lsp.enable then
+        vim.lsp.config(server, config)
+        vim.lsp.enable(server)
+    else
+        -- Neovim 0.10 compatibility.
+        local lspconfig_ok, lspconfig = pcall(require, "lspconfig")
+        if lspconfig_ok then
+            local ok_server, server_config = pcall(function()
+                return lspconfig[server]
+            end)
+            if ok_server and server_config then
+                server_config.setup(config)
+            end
         end
     end
 end
