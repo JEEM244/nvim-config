@@ -33,7 +33,6 @@ $Plugins = @(
     @{ Name = "nvim-autopairs"; Url = "https://github.com/windwp/nvim-autopairs.git" },
     @{ Name = "Comment.nvim"; Url = "https://github.com/numToStr/Comment.nvim.git" },
     @{ Name = "which-key.nvim"; Url = "https://github.com/folke/which-key.nvim.git" },
-    @{ Name = "alpha-nvim"; Url = "https://github.com/goolord/alpha-nvim.git" },
     @{ Name = "gitsigns.nvim"; Url = "https://github.com/lewis6991/gitsigns.nvim.git" },
     @{ Name = "neogit"; Url = "https://github.com/NeogitOrg/neogit.git" },
     @{ Name = "trouble.nvim"; Url = "https://github.com/folke/trouble.nvim.git" },
