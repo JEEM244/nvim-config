@@ -120,6 +120,3 @@ if alpha_ok then
     dashboard.config.opts.margin = 5
     alpha.setup(dashboard.config)
 end
-
--- Small, consistent floating-window borders.
-vim.api.nvim_set_hl(0, "FloatBorder", { link = "FloatBorder" })
