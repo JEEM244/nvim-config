@@ -9,7 +9,7 @@ Configuración de Neovim para Windows, escrita en Lua y gestionada con lazy.nvim
 - Bufferline sin iconos decorativos.
 - Lualine compacta: modo, rama Git, diagnósticos y posición.
 - Alpha funciona como lobby manual con Espacio + L; no reemplaza el inicio normal.
-- Cheatsheet accesible con Espacio + ?.
+- Guía personal en Markdown con Espacio + ? y buscador cheatsheet.nvim con :Cheatsheet.
 
 ## Requisitos
 
@@ -76,7 +76,7 @@ El script copia el lockfile generado en la configuración local al repositorio y
 | Espacio + L | Abrir Cyber-Lounge |
 | Espacio + ? | Abrir guía rápida |
 
-Los atajos existentes se conservan. Las dos últimas combinaciones son añadidos.
+Se conservan los atajos del repositorio. Espacio + ? abre cheatsheet.md, Espacio + k muestra WhichKey y :Cheatsheet abre el buscador de cheatsheet.nvim. :CheatsheetGuide abre la guía personal por comando.
 
 ## Estructura
 
