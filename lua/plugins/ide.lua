@@ -15,7 +15,7 @@ if ibl_ok then
     ibl.setup({
         indent = { char = "│", tab_char = "│" },
         scope = { enabled = true, char = "┃", show_start = false, show_end = false },
-        exclude = { filetypes = { "help", "alpha", "NvimTree", "Trouble" } },
+        exclude = { filetypes = { "help", "NvimTree", "Trouble" } },
     })
 end
 
