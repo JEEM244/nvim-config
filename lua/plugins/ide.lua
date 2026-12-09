@@ -112,6 +112,7 @@ return {
         dependencies = {
             {
                 "rcarriga/nvim-dap-ui",
+                main = "dapui",
                 dependencies = { "nvim-neotest/nvim-nio" },
                 opts = {
                     icons = {
@@ -142,6 +143,7 @@ return {
             },
             {
                 "theHamsta/nvim-dap-virtual-text",
+                main = "nvim-dap-virtual-text",
                 opts = {
                     enabled = true,
                     enabled_commands = true,
