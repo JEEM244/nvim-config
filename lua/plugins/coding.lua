@@ -99,6 +99,17 @@ if mason_lsp_ok then
     })
 end
 
+-- Instalar herramientas de formato desde Mason.
+local tool_installer_ok, tool_installer = pcall(require, "mason-tool-installer")
+if tool_installer_ok then
+    tool_installer.setup({
+        ensure_installed = { "prettier", "stylua", "black", "php-cs-fixer" },
+        auto_update = false,
+        run_on_start = true,
+        start_delay = 3000,
+    })
+end
+
 -- LSP configuration.
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 local cmp_lsp_ok, cmp_lsp = pcall(require, "cmp_nvim_lsp")
