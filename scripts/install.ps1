@@ -43,7 +43,7 @@ $Plugins = @(
     @{ Name = "nvim-dap"; Url = "https://github.com/mfussenegger/nvim-dap.git" },
     @{ Name = "nvim-dap-ui"; Url = "https://github.com/rcarriga/nvim-dap-ui.git" },
     @{ Name = "nvim-nio"; Url = "https://github.com/nvim-neotest/nvim-nio.git" },
-    @{ Name = "nvim-dap-virtual-text"; Url = "https://github.com/theHamsta/nvim-dap-virtual-text.git" },
+    @{ Name = "nvim-dap-virtual-text"; Url = "https://github.com/theHamsta/nvim-dap-virtual-text.git" }
 )
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
