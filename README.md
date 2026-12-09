@@ -2,17 +2,27 @@
 
 A manually managed Neovim IDE environment for Windows, built with Lua and native package loading.
 
-## Goals
+## Philosophy — Cyber-Lounge
 
-- Cyberpunk-inspired dark UI (electric blue and violet).
-- File explorer, fuzzy finder, integrated terminal and dashboard.
+A calm, information-first workspace with a subtle cyberpunk identity.
+
+- **Soft dark theme:** Catppuccin Mocha, with Cyberdream as a fallback.
+- **Quiet interface:** compact statusline and buffer tabs without decorative file icons.
+- **On-demand help:** Which-key appears when using the leader key; diagnostics and help stay out of the way until requested.
+- **A deliberate lobby:** open the Cyber-Lounge with `Space L`; it does not replace the normal startup screen.
+- **Learning built in:** use `Space ?` for the personal cheatsheet and `Space k` for the keymap menu.
+
+## Features
+
+- File explorer, Telescope fuzzy finder and integrated floating terminal.
 - LSP, completion, snippets, Treesitter and diagnostics.
-- Git signs and an in-editor Git interface.
+- Git signs and Neogit interface.
 - Manual plugin management; no Lazy.nvim.
+- PowerShell installer, updater and timestamped configuration backups.
 
 ## Requirements
 
-- Neovim (recommended: 0.10 or newer).
+- Neovim 0.10 or newer.
 - Git available in PATH.
 - PowerShell 7 recommended (Windows PowerShell 5.1 should also work).
 - Optional: ripgrep for Telescope live grep.
@@ -28,6 +38,8 @@ git clone https://github.com/JEEM244/nvim-config.git "$env:TEMP\nvim-config"
 
 The installer copies the configuration to `%LOCALAPPDATA%\nvim` and installs plugins as native packages under `site\pack\jeem\start`.
 
+To install plugins added in a later update, run the installer again. Existing plugin folders are left untouched.
+
 ## Update
 
 ```powershell
@@ -36,7 +48,7 @@ The installer copies the configuration to `%LOCALAPPDATA%\nvim` and installs plu
 
 The update script creates a timestamped backup before replacing configuration files and fast-forwarding installed plugins.
 
-## Useful keymaps
+## Main shortcuts
 
 | Key | Action |
 | --- | --- |
@@ -45,16 +57,22 @@ The update script creates a timestamped backup before replacing configuration fi
 | `Space fg` | Search project text |
 | `Space fb` | Find open buffers |
 | `Space t` | Floating terminal |
-| `Space th` | Horizontal terminal |
-| `Space tv` | Vertical terminal |
+| `Space L` | Open Cyber-Lounge |
+| `Space ?` | Open personal cheatsheet |
+| `Space k` | Show Which-key menu |
 | `Tab` / `Shift-Tab` | Next / previous buffer |
 | `gd` | Go to definition |
 | `K` | Hover documentation |
 | `Space ca` | Code action |
 | `Space rn` | Rename symbol |
 
-## Notes
+See [cheatsheet.md](cheatsheet.md) for the complete quick reference.
 
-Plugins are intentionally cloned directly into Neovim's native package directory. Add or remove plugin repositories in `scripts/install.ps1`; add their setup in `lua/plugins/`.
+## Project structure
 
-Language servers are a separate install step. The next configuration pass will wire Mason and the supported language servers to the languages installed on the machine.
+- `init.lua`: entry point.
+- `lua/core/`: editor options, keymaps and autocommands.
+- `lua/plugins/`: plugin configuration, grouped by purpose.
+- `scripts/`: installation, update and backup scripts.
+
+Plugins are intentionally cloned directly into Neovim's native package directory. Add or remove plugin repositories in `scripts/install.ps1`; configure them in `lua/plugins/`.
