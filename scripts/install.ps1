@@ -22,6 +22,7 @@ $Plugins = @(
     @{ Name = "nvim-lspconfig"; Url = "https://github.com/neovim/nvim-lspconfig.git" },
     @{ Name = "mason.nvim"; Url = "https://github.com/mason-org/mason.nvim.git" },
     @{ Name = "mason-lspconfig.nvim"; Url = "https://github.com/mason-org/mason-lspconfig.nvim.git" },
+    @{ Name = "mason-tool-installer.nvim"; Url = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim.git" },
     @{ Name = "nvim-cmp"; Url = "https://github.com/hrsh7th/nvim-cmp.git" },
     @{ Name = "cmp-nvim-lsp"; Url = "https://github.com/hrsh7th/cmp-nvim-lsp.git" },
     @{ Name = "cmp-buffer"; Url = "https://github.com/hrsh7th/cmp-buffer.git" },
