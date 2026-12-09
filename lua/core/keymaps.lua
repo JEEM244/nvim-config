@@ -8,10 +8,27 @@ map("n", "<leader>Q", "<cmd>qa<cr>", { desc = "Quit Neovim" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle file explorer" })
 map("n", "<leader>o", "<cmd>NvimTreeFocus<cr>", { desc = "Focus file explorer" })
+map("n", "<leader>L", "<cmd>Alpha<cr>", { desc = "Open Cyber-Lounge" })
 
--- Accesos al lobby y a la guía.
-map("n", "<leader>L", "<cmd>Alpha<cr>", { desc = "Abrir Cyber-Lounge" })
-map("n", "<leader>?", "<cmd>Cheatsheet<cr>", { desc = "Abrir guía rápida" })
+-- Guía personal
+local function open_cheatsheet()
+    local path = vim.fn.stdpath("config") .. "/cheatsheet.md"
+    vim.cmd.edit(vim.fn.fnameescape(path))
+end
+
+-- El comando Cheatsheet queda reservado para cheatsheet.nvim.
+vim.api.nvim_create_user_command("CheatsheetGuide", open_cheatsheet, {
+    desc = "Open the personal Neovim guide",
+})
+map("n", "<leader>?", open_cheatsheet, { desc = "Open Neovim cheatsheet" })
+map("n", "<leader>k", function()
+    local ok, which_key = pcall(require, "which-key")
+    if ok then
+        which_key.show({ global = true })
+    else
+        open_cheatsheet()
+    end
+end, { desc = "Show keymap menu" })
 
 -- Buffers
 map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
