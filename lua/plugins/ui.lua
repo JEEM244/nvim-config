@@ -1,38 +1,52 @@
--- Identidad visual Cyber-Lounge: contraste profundo, acentos aqua y violeta.
+-- Identidad visual propia: grafito oscuro, aqua y acentos fríos.
+-- La idea es mantener la pantalla despejada; no imitar la interfaz de VS Code.
 local catppuccin_ok, catppuccin = pcall(require, "catppuccin")
 if catppuccin_ok then
     catppuccin.setup({
-        flavour = "mocha", transparent_background = false,
-        show_end_of_buffer = false, term_colors = true,
+        flavour = "mocha",
+        transparent_background = false,
+        show_end_of_buffer = false,
+        term_colors = true,
         integrations = {
-            alpha = true, bufferline = true, native_lsp = { enabled = true },
-            telescope = true, treesitter = true, which_key = true, nvimtree = true,
-            indent_blankline = { enabled = true }, dap = true, dap_ui = true,
+            bufferline = true, native_lsp = { enabled = true },
+            telescope = true, treesitter = true, which_key = true,
+            nvimtree = true, indent_blankline = { enabled = true },
+            dap = true, dap_ui = true,
         },
-        custom_highlights = function(colors)
+        custom_highlights = function()
             return {
-                CursorLine = { bg = "#24283b" },
-                WinSeparator = { fg = "#45475a" },
-                FloatBorder = { fg = colors.mauve },
-                Pmenu = { bg = "#1e1e2e" },
-                PmenuSel = { bg = "#45475a", fg = colors.text, bold = true },
-                DiagnosticVirtualTextError = { fg = colors.red, bg = "#30202b" },
-                DiagnosticVirtualTextWarn = { fg = colors.yellow, bg = "#302b22" },
-                DiagnosticVirtualTextInfo = { fg = colors.sky, bg = "#202b35" },
-                DiagnosticVirtualTextHint = { fg = colors.teal, bg = "#202e31" },
+                Normal = { fg = "#d7e2e8", bg = "#101820" },
+                NormalNC = { fg = "#b9c8d0", bg = "#0d141b" },
+                CursorLine = { bg = "#192630" },
+                LineNr = { fg = "#526673" },
+                CursorLineNr = { fg = "#72e0d0", bold = true },
+                WinSeparator = { fg = "#263943" },
+                FloatBorder = { fg = "#4bbcad", bg = "#101820" },
+                Pmenu = { fg = "#d7e2e8", bg = "#17232c" },
+                PmenuSel = { fg = "#0c151b", bg = "#72e0d0", bold = true },
+                Search = { fg = "#f4fbfa", bg = "#28645f" },
+                Visual = { bg = "#24434a" },
+                StatusLine = { fg = "#c9d8df", bg = "#101820" },
+                StatusLineNC = { fg = "#71838e", bg = "#0d141b" },
+                DiagnosticVirtualTextError = { fg = "#ff8295", bg = "#2b1c25" },
+                DiagnosticVirtualTextWarn = { fg = "#e8c879", bg = "#292519" },
+                DiagnosticVirtualTextInfo = { fg = "#7dcfff", bg = "#192733" },
+                DiagnosticVirtualTextHint = { fg = "#72e0d0", bg = "#192a2b" },
+                NvimTreeNormal = { fg = "#b9c8d0", bg = "#0d141b" },
+                NvimTreeRootFolder = { fg = "#72e0d0", bold = true },
+                NvimTreeFolderIcon = { fg = "#67c9d0" },
+                BufferLineBufferSelected = { fg = "#72e0d0", bg = "#192630", bold = true },
+                BufferLineBufferVisible = { fg = "#b9c8d0", bg = "#131e26" },
             }
         end,
     })
     vim.cmd.colorscheme("catppuccin")
 else
-    local cyberdream_ok, cyberdream = pcall(require, "cyberdream")
-    if cyberdream_ok then
-        cyberdream.setup({ transparent = false, italic_comments = true, hide_fillchars = true })
-        vim.cmd.colorscheme("cyberdream")
-    end
+    local cyberdream_ok = pcall(require, "cyberdream")
+    if cyberdream_ok then vim.cmd.colorscheme("cyberdream") end
 end
 
--- Barra inferior con información útil del proyecto y del archivo.
+-- Barra de estado compacta: solo muestra lo que ayuda mientras programas.
 local lualine_ok, lualine = pcall(require, "lualine")
 if lualine_ok then
     local mode_names = {
@@ -43,29 +57,24 @@ if lualine_ok then
     }
     lualine.setup({
         options = {
-            theme = catppuccin_ok and "catppuccin" or "auto",
+            theme = "auto",
             globalstatus = true,
-            section_separators = { left = "", right = "" },
+            section_separators = { left = "", right = "" },
             component_separators = { left = "│", right = "│" },
-            disabled_filetypes = { statusline = { "alpha", "NvimTree", "Trouble" } },
+            disabled_filetypes = { statusline = { "NvimTree", "Trouble" } },
         },
         sections = {
             lualine_a = { { "mode", fmt = function(mode) return mode_names[vim.fn.mode()] or mode end } },
-            lualine_b = { "branch", "diff", "diagnostics" },
+            lualine_b = { "branch", "diff" },
             lualine_c = { { "filename", path = 1, symbols = { modified = " ●", readonly = " ", unnamed = "[Sin nombre]" } } },
-            lualine_x = { "encoding", "fileformat", "filetype" },
+            lualine_x = { "diagnostics", "filetype" },
             lualine_y = { "progress" },
             lualine_z = { "location" },
         },
-        winbar = {
-            lualine_c = { { "filename", path = 3, symbols = { modified = " ●" } } },
-            lualine_x = { "filetype" },
-        },
-        inactive_winbar = { lualine_c = { { "filename", path = 1 } } },
     })
 end
 
--- Pestañas de archivos con iconos y estado Git.
+-- Pestañas discretas: aparecen cuando hay más de un archivo abierto.
 local bufferline_ok, bufferline = pcall(require, "bufferline")
 if bufferline_ok then
     bufferline.setup({
@@ -80,46 +89,13 @@ if bufferline_ok then
                 return table.concat(result, " ")
             end,
             show_buffer_icons = true, show_buffer_close_icons = false,
-            show_close_icon = false, separator_style = "slant",
-            indicator = { style = "underline" }, always_show_bufferline = true,
+            show_close_icon = false, separator_style = "thin",
+            indicator = { style = "underline" }, always_show_bufferline = false,
             max_name_length = 28, truncate_names = true,
             modified_icon = "●", color_icons = true,
             offsets = {
-                { filetype = "NvimTree", text = "EXPLORADOR DEL PROYECTO", text_align = "left", separator = true },
+                { filetype = "NvimTree", text = "PROYECTO", text_align = "left", separator = true },
             },
         },
     })
-end
-
--- Cyber-Lounge: solo bajo petición con :Alpha o Espacio + L.
-local alpha_ok = pcall(require, "alpha")
-if alpha_ok then
-    local dashboard = require("alpha.themes.dashboard")
-    dashboard.section.header.val = {
-        " ",
-        "   ▄███████▄  ▄█   ▄█▄    ▄████████    ▄████████ ",
-        "  ███    ███ ███ ▄███▀   ███    ███   ███    ███ ",
-        "  ███    ███ ███▐██▀     ███    █▀    ███    █▀  ",
-        "  ███    ███ ▄█████▀     ███         ▄███▄▄▄     ",
-        "  ███    ███ ▀█████▄     ███        ▀▀███▀▀▀     ",
-        "  ███    ███ ███▐██▄     ███    █▄    ███    ███ ",
-        "   ▀███████▀  ███ ▀███▄   ████████   ██████████ ",
-        " ",
-        "          C Y B E R  /  L O U N G E",
-    }
-    dashboard.section.buttons.val = {
-        dashboard.button("f", "  Buscar archivo", "<cmd>Telescope find_files<CR>"),
-        dashboard.button("p", "  Buscar en el proyecto", "<cmd>Telescope live_grep<CR>"),
-        dashboard.button("e", "  Explorador de archivos", "<cmd>NvimTreeToggle<CR>"),
-        dashboard.button("g", "  Panel de Git", "<cmd>Neogit<CR>"),
-        dashboard.button("?", "  Guía de atajos", "<cmd>Guia<CR>"),
-    }
-    dashboard.section.footer.val = { "ENTORNO DE DESARROLLO  •  JEEM244", "ESPACIO = MENÚ DE ATAJOS" }
-    dashboard.config.layout = {
-        { type = "padding", val = 2 }, dashboard.section.header,
-        { type = "padding", val = 2 }, dashboard.section.buttons,
-        { type = "padding", val = 2 }, dashboard.section.footer,
-    }
-    dashboard.config.opts.margin = 4
-    require("alpha").setup(dashboard.config)
 end
