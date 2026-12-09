@@ -1,6 +1,9 @@
 ## Inicio @start
 Abrir Cyber-Lounge | <leader>L
-Abrir guía rápida | <leader>?
+Abrir guía personal | <leader>?
+Mostrar menú de atajos | <leader>k
+Buscar atajos | :Cheatsheet
+Editar chuleta de búsqueda | :CheatsheetEdit
 Guardar archivo | <leader>w
 Salir de Neovim | <leader>Q
 
