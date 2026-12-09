@@ -6,6 +6,10 @@ $ConfigRoot = Join-Path $env:LOCALAPPDATA "nvim"
 $PackRoot = Join-Path $ConfigRoot "site\pack"
 $BackupRoot = Join-Path $ConfigRoot "backup\site-pack-pre-lazy"
 
+if (Get-Process -Name "nvim" -ErrorAction SilentlyContinue) {
+    throw "Cierra todas las ventanas de Neovim antes de mover los plugins antiguos."
+}
+
 if (-not (Test-Path $PackRoot)) {
     Write-Host "No se encontró site\pack; no hay paquetes antiguos que mover." -ForegroundColor DarkYellow
     return
