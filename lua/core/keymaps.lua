@@ -9,6 +9,10 @@ map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle file explorer" })
 map("n", "<leader>o", "<cmd>NvimTreeFocus<cr>", { desc = "Focus file explorer" })
 
+-- Accesos al lobby y a la guía.
+map("n", "<leader>L", "<cmd>Alpha<cr>", { desc = "Abrir Cyber-Lounge" })
+map("n", "<leader>?", "<cmd>Cheatsheet<cr>", { desc = "Abrir guía rápida" })
+
 -- Buffers
 map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
 map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Previous buffer" })
