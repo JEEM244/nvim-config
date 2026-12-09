@@ -81,3 +81,8 @@ if dap_ok and dapui_ok then
     dap.listeners.before.event_terminated["dapui_config"] = function() dapui.close() end
     dap.listeners.before.event_exited["dapui_config"] = function() dapui.close() end
 end
+
+local dap_virtual_ok, dap_virtual = pcall(require, "nvim-dap-virtual-text")
+if dap_virtual_ok then
+    dap_virtual.setup({ enabled = true, enabled_commands = true, highlight_changed_variables = true })
+end
