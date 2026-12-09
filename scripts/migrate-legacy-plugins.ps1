@@ -16,19 +16,19 @@ if (-not (Test-Path $PackRoot)) {
 }
 
 New-Item -ItemType Directory -Force -Path $BackupRoot | Out-Null
-$script:Moved = 0
+$Moved = 0
 
-Get-ChildItem $PackRoot -Directory | ForEach-Object {
-    $PackagePath = $_.FullName
-    $PackageName = $_.Name
+foreach ($Package in Get-ChildItem -LiteralPath $PackRoot -Directory) {
+    $PackagePath = $Package.FullName
+    $PackageName = $Package.Name
     $StartRoot = Join-Path $PackagePath "start"
 
     if (-not (Test-Path $StartRoot)) {
-        return
+        continue
     }
 
-    Get-ChildItem $StartRoot -Directory | ForEach-Object {
-        $PluginName = $_.Name
+    foreach ($Plugin in Get-ChildItem -LiteralPath $StartRoot -Directory) {
+        $PluginName = $Plugin.Name
         $DestinationRoot = Join-Path $BackupRoot (Join-Path $PackageName "start")
         New-Item -ItemType Directory -Force -Path $DestinationRoot | Out-Null
 
@@ -38,26 +38,22 @@ Get-ChildItem $PackRoot -Directory | ForEach-Object {
             $Destination = Join-Path $DestinationRoot "$PluginName-$Stamp"
         }
 
-        Move-Item -LiteralPath $_.FullName -Destination $Destination
-        $script:Moved++
+        Move-Item -LiteralPath $Plugin.FullName -Destination $Destination
+        $Moved++
         Write-Host "Movido: $PackageName/start/$PluginName" -ForegroundColor Cyan
     }
 
-    if (Test-Path $StartRoot) {
-        $Remaining = @(Get-ChildItem -LiteralPath $StartRoot -Force)
-        if ($Remaining.Count -eq 0) {
-            Remove-Item $StartRoot -Force
-        }
+    $Remaining = @(Get-ChildItem -LiteralPath $StartRoot -Force)
+    if ($Remaining.Count -eq 0) {
+        Remove-Item -LiteralPath $StartRoot -Force
     }
 
-    if (Test-Path $PackagePath) {
-        $RemainingPackage = @(Get-ChildItem -LiteralPath $PackagePath -Force)
-        if ($RemainingPackage.Count -eq 0) {
-            Remove-Item $PackagePath -Force
-        }
+    $RemainingPackage = @(Get-ChildItem -LiteralPath $PackagePath -Force)
+    if ($RemainingPackage.Count -eq 0) {
+        Remove-Item -LiteralPath $PackagePath -Force
     }
 }
 
 Write-Host ""
-Write-Host "Plugins antiguos movidos: $script:Moved" -ForegroundColor Green
+Write-Host "Plugins antiguos movidos: $Moved" -ForegroundColor Green
 Write-Host "Respaldo: $BackupRoot" -ForegroundColor Green
