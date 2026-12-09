@@ -105,7 +105,8 @@ return {
                 dashboard.button("f", "Buscar archivo", "<cmd>Telescope find_files<CR>"),
                 dashboard.button("r", "Archivos recientes", "<cmd>Telescope oldfiles<CR>"),
                 dashboard.button("e", "Explorador del proyecto", "<cmd>NvimTreeToggle<CR>"),
-                dashboard.button("?", "Abrir guía rápida", "<cmd>Cheatsheet<CR>"),
+                dashboard.button("?", "Abrir guía personal", "<cmd>CheatsheetGuide<CR>"),
+                dashboard.button("/", "Buscar atajos", "<cmd>Cheatsheet<CR>"),
                 dashboard.button("l", "Volver al último archivo", "<cmd>buffer #<CR>"),
                 dashboard.button("q", "Salir de Neovim", "<cmd>qa<CR>"),
             }
