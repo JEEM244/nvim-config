@@ -1,7 +1,9 @@
--- Plugins are installed as native packages in site/pack/jeem/start.
--- No plugin manager is used. Each plugin config is isolated in this folder.
+-- Reúne las especificaciones por área para mantener la configuración ordenada.
+local plugins = {}
 
-require("plugins.ui")
-require("plugins.editor")
-require("plugins.coding")
-require("plugins.git")
+vim.list_extend(plugins, require("plugins.ui"))
+vim.list_extend(plugins, require("plugins.editor"))
+vim.list_extend(plugins, require("plugins.coding"))
+vim.list_extend(plugins, require("plugins.git"))
+
+return plugins
