@@ -10,6 +10,7 @@ $PackRoot = Join-Path $ConfigRoot "site\pack\jeem\start"
 
 $Plugins = @(
     @{ Name = "cyberdream.nvim"; Url = "https://github.com/scottmckendry/cyberdream.nvim.git" },
+    @{ Name = "catppuccin"; Url = "https://github.com/catppuccin/nvim.git" },
     @{ Name = "nvim-web-devicons"; Url = "https://github.com/nvim-tree/nvim-web-devicons.git" },
     @{ Name = "nvim-tree.lua"; Url = "https://github.com/nvim-tree/nvim-tree.lua.git" },
     @{ Name = "plenary.nvim"; Url = "https://github.com/nvim-lua/plenary.nvim.git" },
