@@ -9,7 +9,7 @@ return {
             auto_preview = false,
             focus = false,
             follow = true,
-            indent = true,
+            indent_guides = true,
             multiline = true,
             warn_no_results = false,
             open_no_results = false,
