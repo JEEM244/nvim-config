@@ -8,7 +8,6 @@ map("n", "<leader>Q", "<cmd>qa<cr>", { desc = "Salir de Neovim" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Limpiar resaltado de búsqueda" })
 map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Mostrar / ocultar explorador" })
 map("n", "<leader>o", "<cmd>NvimTreeFocus<cr>", { desc = "Ir al explorador" })
-map("n", "<leader>L", "<cmd>Alpha<cr>", { desc = "Abrir Cyber-Lounge" })
 
 -- Guía y ayuda
 local function open_cheatsheet()
