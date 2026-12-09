@@ -1,88 +1,137 @@
-# Neovim — quick guide
+# Guía de Neovim — JEEM244
 
-A personal reference for the JEEM244 configuration. The leader key is **Space**.
+Neovim es un editor modal: no funciona exactamente como VS Code. La configuración añade explorador, pestañas, búsqueda, terminal, LSP y paneles para acercarlo a un IDE.
 
-## Start here
+La tecla líder es **Espacio**. Pulsa Espacio y espera un momento: aparecerá el menú de atajos en español.
 
-| Shortcut | What it does |
+## 1. Abrir proyectos y archivos
+
+Desde PowerShell, entra a la carpeta de tu proyecto y ejecuta:
+
+```powershell
+cd C:\ruta\del\proyecto
+nvim .
+```
+
+- `nvim .`: abre el proyecto actual.
+- `nvim archivo.js`: abre directamente ese archivo.
+- Al iniciar sin archivo, aparece el explorador del directorio actual.
+- La pantalla Cyber-Lounge no aparece al iniciar. Se abre con `Espacio L` o `:Alpha`.
+
+## 2. Explorador y búsqueda
+
+| Atajo | Qué hace |
 | --- | --- |
-| `Space` then pause | Which-key shows available shortcuts |
-| `Space k` | Open the Which-key menu manually |
-| `Space ?` | Open this guide |
-| `Space L` | Open the Cyber-Lounge |
-| `:Cheatsheet` | Open this guide from the command line |
-| `:checkhealth` | Check Neovim and plugin health |
+| `Espacio e` | Mostrar / ocultar explorador |
+| `Espacio o` | Enfocar el explorador |
+| `Espacio ff` | Buscar archivos por nombre |
+| `Espacio fg` | Buscar texto en todo el proyecto |
+| `Espacio fb` | Buscar entre archivos abiertos |
+| `Espacio fr` | Abrir archivos recientes |
+| `Espacio fc` | Buscar comandos |
 
-## Files and search
+En el explorador:
+- `Enter`: abrir archivo o entrar a carpeta.
+- `a`: crear archivo o carpeta.
+- `d`: eliminar.
+- `r`: renombrar.
+- `x` / `c` / `p`: cortar, copiar y pegar.
+- `?`: mostrar ayuda del explorador.
 
-| Shortcut | What it does |
+## 3. Archivos abiertos y ventanas
+
+| Atajo | Qué hace |
 | --- | --- |
-| `Space e` | Toggle file explorer |
-| `Space o` | Focus file explorer |
-| `Space ff` | Find files in the project |
-| `Space fg` | Search text in the project (ripgrep) |
-| `Space fb` | Search open buffers |
-| `Space fr` | Recent files |
-| `Space fh` | Search Neovim help |
+| `Tab` / `Shift + Tab` | Siguiente / anterior archivo |
+| `Espacio bd` | Cerrar archivo actual |
+| `Espacio bp` | Fijar / soltar archivo |
+| `Ctrl + h/j/k/l` | Cambiar entre ventanas |
+| `Espacio sv` | Dividir verticalmente |
+| `Espacio sh` | Dividir horizontalmente |
+| `Espacio se` | Igualar tamaños |
+| `Espacio sx` | Cerrar división |
 
-## Buffers and windows
+## 4. Lo básico para editar
 
-| Shortcut | What it does |
+Neovim tiene modos. Si no sabes en cuál estás, pulsa **Esc** para volver al modo Normal.
+
+| Tecla | Acción |
 | --- | --- |
-| `Tab` / `Shift-Tab` | Next / previous buffer |
-| `Space bd` | Close current buffer |
-| `Space bp` | Pin / unpin buffer |
-| `Ctrl-h/j/k/l` | Move between splits |
-| `Space sv` | Create vertical split |
-| `Space sh` | Create horizontal split |
+| `i` | Escribir antes del cursor |
+| `a` | Escribir después del cursor |
+| `o` | Crear línea debajo y escribir |
+| `Esc` | Volver al modo Normal |
+| `:w` | Guardar |
+| `:q` | Cerrar |
+| `:wq` | Guardar y cerrar |
+| `u` | Deshacer |
+| `Ctrl + r` | Rehacer |
+| `yy` | Copiar línea |
+| `dd` | Cortar línea |
+| `p` | Pegar |
+| `/` + texto | Buscar en el archivo |
+| `n` / `N` | Siguiente / anterior coincidencia |
 
-## Editing
+## 5. Herramientas de programación
 
-| Shortcut | What it does |
+| Atajo | Qué hace |
 | --- | --- |
-| `i` | Insert before cursor |
-| `a` | Insert after cursor |
-| `o` | New line below and insert |
-| `Esc` | Return to Normal mode |
-| `u` | Undo |
-| `Ctrl-r` | Redo |
-| `yy` | Copy a line |
-| `dd` | Delete a line |
-| `p` | Paste after cursor |
-| `/` then text | Search in current file |
-| `n` / `N` | Next / previous search result |
-| `Esc` | Clear search highlighting |
+| `gd` | Ir a la definición |
+| `gD` | Ir a la declaración |
+| `gr` | Buscar referencias |
+| `gi` | Ver implementaciones |
+| `K` | Ver documentación |
+| `Espacio rn` | Renombrar variable o función |
+| `Espacio ca` | Acciones de código |
+| `Espacio cf` | Formatear código |
+| `Espacio d` | Ver detalle de error |
+| `[d` / `]d` | Error anterior / siguiente |
+| `Espacio xx` | Panel de errores |
+| `Espacio xX` | Errores del archivo actual |
+| `Espacio cs` | Símbolos y estructura del archivo |
+| `Espacio st` | Buscar TODO, FIXME, BUG y NOTE |
 
-## Code and LSP
+El autocompletado aparece mientras escribes. Usa `Tab` y `Shift + Tab` para moverte por sugerencias y snippets cuando estén disponibles.
 
-| Shortcut | What it does |
+## 6. Terminal y Git
+
+| Atajo | Qué hace |
 | --- | --- |
-| `gd` | Go to definition |
-| `gr` | Find references |
-| `K` | Show documentation under cursor |
-| `Space ca` | Code actions |
-| `Space rn` | Rename symbol |
-| `Space d` | Show diagnostic details |
-| `[d` / `]d` | Previous / next diagnostic |
+| `Espacio t` | Terminal flotante |
+| `Espacio th` | Terminal inferior |
+| `Espacio tv` | Terminal lateral |
+| `Esc Esc` | Salir del modo terminal |
+| `Espacio gg` | Abrir panel Git |
 
-## Terminal and Git
+## 7. Depuración
 
-| Shortcut | What it does |
+| Atajo | Qué hace |
 | --- | --- |
-| `Space t` | Floating terminal |
-| `Space th` | Horizontal terminal |
-| `Space tv` | Vertical terminal |
-| `Esc Esc` in terminal | Return to Normal mode |
-| `Space gg` | Open Neogit |
+| `F5` | Iniciar / continuar |
+| `F10` | Ejecutar siguiente línea |
+| `F11` | Entrar en función |
+| `F12` | Salir de función |
+| `Espacio db` | Activar punto de interrupción |
+| `Espacio du` | Mostrar / ocultar panel |
 
-## A few Vim ideas
+La interfaz DAP ya está preparada, pero cada lenguaje necesita su adaptador de depuración. No basta con instalar el plugin.
 
-- **Modes:** Normal is for navigation and commands; Insert is for typing; Visual is for selecting.
-- **Operator + motion:** `d` deletes, `y` copies, and `c` changes. Combine them with a motion: `dw` deletes a word, `dd` deletes a line, `y$` copies to the end of the line.
-- **Text objects:** `ciw` changes the word under the cursor; `di(` deletes inside parentheses; `va{` selects around a block.
-- **Repeat:** `.` repeats the last change.
-- **Command line:** press `:` to run commands, for example `:w`, `:q`, `:%s/old/new/g`.
+## 8. Ideas importantes de Vim
 
-## Remember
+- **Modo Normal:** moverte y ejecutar acciones.
+- **Modo Insertar:** escribir código.
+- **Modo Visual:** seleccionar texto.
+- `dw`: borrar una palabra.
+- `ciw`: cambiar la palabra bajo el cursor.
+- `dd`: borrar una línea.
+- `.`: repetir el último cambio.
 
-You do not need to memorize everything. Press **Space** and wait for Which-key, or come back to this page with **Space ?**.
+## 9. Si algo falla
+
+- `:checkhealth`: revisar Neovim.
+- `:Mason`: abrir instalador de servidores LSP.
+- `:ConformInfo`: revisar formateadores.
+- `:LspInfo`: revisar servidores LSP activos.
+- `:messages`: consultar mensajes y errores recientes.
+
+No necesitas memorizar todo. Pulsa **Espacio**, espera el menú y elige el comando que necesitas.
