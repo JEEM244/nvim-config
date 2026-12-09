@@ -5,7 +5,7 @@ if tree_ok then
         hijack_cursor = true,
         sync_root_with_cwd = true,
         respect_buf_cwd = true,
-        view = { width = 34, side = "left" },
+        view = { width = 32, side = "left" },
         renderer = {
             root_folder_label = false,
             highlight_git = true,
@@ -31,9 +31,11 @@ if telescope_ok then
             sorting_strategy = "ascending",
             layout_config = {
                 horizontal = { prompt_position = "top", preview_width = 0.55 },
-                width = 0.88,
-                height = 0.82,
+                width = 0.86,
+                height = 0.78,
             },
+            border = true,
+            file_ignore_patterns = { "node_modules", ".git/", "vendor" },
         },
     })
 end
@@ -42,7 +44,7 @@ end
 local terminal_ok, toggleterm = pcall(require, "toggleterm")
 if terminal_ok then
     toggleterm.setup({
-        size = 16,
+        size = 14,
         open_mapping = [[<C-\>]],
         hide_numbers = true,
         shade_terminals = true,
@@ -54,8 +56,25 @@ if terminal_ok then
     })
 end
 
--- Which-key
+-- Which-key: a visual map of the commands, not another permanent panel.
 local wk_ok, wk = pcall(require, "which-key")
 if wk_ok then
-    wk.setup({})
+    wk.setup({
+        preset = "helix",
+        delay = 350,
+        icons = { mappings = false, breadcrumb = "»", separator = "➜", group = "+" },
+        win = { border = "rounded", padding = { 1, 2 } },
+        layout = { spacing = 3 },
+        expand = 0,
+    })
+    wk.add({
+        { "<leader>b", group = "Buffers" },
+        { "<leader>c", group = "Code" },
+        { "<leader>f", group = "Find" },
+        { "<leader>g", group = "Git" },
+        { "<leader>s", group = "Splits" },
+        { "<leader>t", group = "Terminal" },
+        { "<leader>?", desc = "Show keymap menu" },
+        { "<leader>L", desc = "Open Cyber-Lounge" },
+    })
 end
