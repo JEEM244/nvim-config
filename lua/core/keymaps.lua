@@ -9,14 +9,6 @@ map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle file explorer" })
 map("n", "<leader>o", "<cmd>NvimTreeFocus<cr>", { desc = "Focus file explorer" })
 map("n", "<leader>L", "<cmd>Alpha<cr>", { desc = "Open Cyber-Lounge" })
-map("n", "<leader>?", function()
-    local ok, which_key = pcall(require, "which-key")
-    if ok then
-        which_key.show({ global = true })
-    else
-        vim.notify("which-key is not installed.", vim.log.levels.WARN)
-    end
-end, { desc = "Show keymap menu" })
 
 -- Learning guide
 local function open_cheatsheet()
@@ -27,7 +19,8 @@ end
 vim.api.nvim_create_user_command("Cheatsheet", open_cheatsheet, {
     desc = "Open the personal Neovim guide",
 })
-map("n", "<leader>?", function()
+map("n", "<leader>?", open_cheatsheet, { desc = "Open Neovim cheatsheet" })
+map("n", "<leader>k", function()
     local ok, which_key = pcall(require, "which-key")
     if ok then
         which_key.show({ global = true })
@@ -35,7 +28,6 @@ map("n", "<leader>?", function()
         open_cheatsheet()
     end
 end, { desc = "Show keymap menu" })
-map("n", "<leader>?", "<cmd>Cheatsheet<cr>", { desc = "Open Neovim cheatsheet" })
 
 -- Buffers
 map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
