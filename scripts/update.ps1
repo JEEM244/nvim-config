@@ -25,6 +25,13 @@ if (Test-Path (Join-Path $RepoLocal "scripts")) {
 
 New-Item -ItemType Directory -Force -Path $PackRoot | Out-Null
 
+# Retirar Alpha, que ya no forma parte de esta configuración.
+$OldDashboard = Join-Path $PackRoot "alpha-nvim"
+if (Test-Path $OldDashboard) {
+    Remove-Item $OldDashboard -Recurse -Force
+    Write-Host "Dashboard eliminado." -ForegroundColor DarkGray
+}
+
 # Update installed packages first. Keep packages that are not in our manifest.
 Get-ChildItem $PackRoot -Directory | ForEach-Object {
     if (Test-Path (Join-Path $_.FullName ".git")) {
