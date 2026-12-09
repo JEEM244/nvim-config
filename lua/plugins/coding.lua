@@ -1,4 +1,4 @@
--- Treesitter syntax highlighting
+-- Treesitter syntax highlighting (legacy-compatible configuration API).
 local ts_ok, ts = pcall(require, "nvim-treesitter.configs")
 if ts_ok then
     ts.setup({
@@ -73,7 +73,33 @@ end
 local comment_ok, comment = pcall(require, "Comment")
 if comment_ok then comment.setup() end
 
--- LSP
+-- Install language servers through Mason.
+local mason_ok, mason = pcall(require, "mason")
+if mason_ok then
+    mason.setup({
+        ui = {
+            border = "rounded",
+            icons = {
+                package_installed = "✓",
+                package_pending = "➜",
+                package_uninstalled = "✗",
+            },
+        },
+    })
+end
+
+local mason_lsp_ok, mason_lsp = pcall(require, "mason-lspconfig")
+if mason_lsp_ok then
+    mason_lsp.setup({
+        ensure_installed = {
+            "lua_ls", "pyright", "ts_ls", "html", "cssls",
+            "jsonls", "intelephense", "powershell_es",
+        },
+        automatic_enable = false,
+    })
+end
+
+-- LSP configuration.
 local lspconfig_ok, lspconfig = pcall(require, "lspconfig")
 if lspconfig_ok then
     local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -104,7 +130,7 @@ if lspconfig_ok then
     end
 end
 
--- Diagnostics appearance
+-- Diagnostics appearance.
 vim.diagnostic.config({
     virtual_text = { spacing = 3, prefix = "●" },
     signs = true,
