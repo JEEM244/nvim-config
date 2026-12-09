@@ -24,6 +24,8 @@ Neovim tiene modos. No estás escribiendo todo el tiempo:
 | Buffer anterior | Shift + Tab |
 | Volver al lobby | Espacio + L |
 | Abrir esta guía | Espacio + ? |
+| Menú visual de atajos | Espacio + k |
+| Buscar comandos | :Cheatsheet |
 
 ## Movimiento
 
