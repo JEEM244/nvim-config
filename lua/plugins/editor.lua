@@ -1,81 +1,106 @@
--- File explorer
+-- Explorador de proyecto.
 local tree_ok, tree = pcall(require, "nvim-tree")
 if tree_ok then
     tree.setup({
         hijack_cursor = true,
         sync_root_with_cwd = true,
         respect_buf_cwd = true,
-        view = { width = 32, side = "left" },
+        update_focused_file = { enable = true, update_root = false },
+        view = { width = 34, side = "left", preserve_window_proportions = true },
         renderer = {
-            root_folder_label = false,
+            root_folder_label = ":~:s?$?/…?",
             highlight_git = true,
+            highlight_opened_files = "name",
             indent_markers = { enable = true },
             icons = {
-                show = { file = true, folder = true, folder_arrow = true, git = true },
+                show = { file = true, folder = true, folder_arrow = true, git = true, diagnostics = true },
+                glyphs = {
+                    default = "󰈔", symlink = "󰌷", bookmark = "󰆤", modified = "●",
+                    folder = { arrow_closed = "", arrow_open = "", default = "", open = "", empty = "", empty_open = "", symlink = "", symlink_open = "" },
+                    git = { unstaged = "✗", staged = "✓", unmerged = "", renamed = "➜", untracked = "★", deleted = "", ignored = "◌" },
+                },
             },
         },
-        filters = { dotfiles = false },
+        filters = { dotfiles = false, custom = { "^.git$" } },
         git = { enable = true, ignore = false },
-        actions = { open_file = { quit_on_open = false } },
+        diagnostics = { enable = true, show_on_dirs = true, icons = { hint = "󰌵", info = "", warning = "", error = "" } },
+        actions = { open_file = { quit_on_open = false, resize_window = true } },
+    })
+
+    -- Al iniciar, mostrar el proyecto; nunca abrir el dashboard automáticamente.
+    local group = vim.api.nvim_create_augroup("JEEM244ProjectExplorer", { clear = true })
+    vim.api.nvim_create_autocmd("VimEnter", {
+        group = group,
+        once = true,
+        callback = function()
+            vim.schedule(function()
+                if vim.fn.argc() > 0 then
+                    pcall(tree.api.tree.open, { find_file = true, focus = false })
+                else
+                    pcall(tree.api.tree.open, { focus = false })
+                end
+            end)
+        end,
     })
 end
 
--- Telescope
+-- Búsqueda inteligente de archivos, texto y comandos.
 local telescope_ok, telescope = pcall(require, "telescope")
 if telescope_ok then
     telescope.setup({
         defaults = {
-            prompt_prefix = "    ",
-            selection_caret = "  ",
+            prompt_prefix = "    BUSCAR: ",
+            selection_caret = " 󰜴 ",
             path_display = { "smart" },
             sorting_strategy = "ascending",
+            layout_strategy = "horizontal",
             layout_config = {
-                horizontal = { prompt_position = "top", preview_width = 0.55 },
-                width = 0.86,
-                height = 0.78,
+                horizontal = { prompt_position = "top", preview_width = 0.58 },
+                width = 0.88, height = 0.82,
             },
             border = true,
-            file_ignore_patterns = { "node_modules", ".git/", "vendor" },
+            winblend = 3,
+            file_ignore_patterns = { "node_modules", ".git/", "vendor", "dist", "build", ".next" },
+        },
+        pickers = {
+            find_files = { prompt_title = "ARCHIVOS DEL PROYECTO" },
+            live_grep = { prompt_title = "BUSCAR EN EL CÓDIGO" },
+            buffers = { prompt_title = "ARCHIVOS ABIERTOS" },
+            oldfiles = { prompt_title = "ARCHIVOS RECIENTES" },
+            commands = { prompt_title = "COMANDOS DE NEOVIM" },
         },
     })
 end
 
--- Terminal
+-- Terminal integrada.
 local terminal_ok, toggleterm = pcall(require, "toggleterm")
 if terminal_ok then
     toggleterm.setup({
-        size = 14,
-        open_mapping = [[<C-\>]],
-        hide_numbers = true,
-        shade_terminals = true,
-        shading_factor = 2,
-        direction = "float",
-        float_opts = { border = "curved", width = 110, height = 28 },
-        close_on_exit = false,
-        shell = vim.o.shell,
+        size = 16, open_mapping = [[<C-\>]], hide_numbers = true,
+        shade_terminals = true, shading_factor = 2, direction = "float",
+        float_opts = { border = "curved", width = 118, height = 30 },
+        close_on_exit = false, shell = vim.o.shell,
     })
 end
 
--- Which-key: a visual map of the commands, not another permanent panel.
+-- Menú de atajos contextual en español.
 local wk_ok, wk = pcall(require, "which-key")
 if wk_ok then
     wk.setup({
-        preset = "helix",
-        delay = 350,
+        preset = "helix", delay = 250,
         icons = { mappings = false, breadcrumb = "»", separator = "➜", group = "+" },
         win = { border = "rounded", padding = { 1, 2 } },
-        layout = { spacing = 3 },
+        layout = { spacing = 3, align = "left" },
         expand = 0,
     })
     wk.add({
-        { "<leader>b", group = "Buffers" },
-        { "<leader>c", group = "Code" },
-        { "<leader>f", group = "Find" },
+        { "<leader>b", group = "Archivos abiertos" },
+        { "<leader>c", group = "Código / LSP" },
+        { "<leader>d", group = "Diagnóstico" },
+        { "<leader>f", group = "Buscar" },
         { "<leader>g", group = "Git" },
-        { "<leader>s", group = "Splits" },
+        { "<leader>s", group = "Dividir ventanas" },
         { "<leader>t", group = "Terminal" },
-        { "<leader>?", desc = "Open personal cheatsheet" },
-        { "<leader>k", desc = "Show keymap menu" },
-        { "<leader>L", desc = "Open Cyber-Lounge" },
+        { "<leader>x", group = "Problemas / símbolos" },
     })
 end
