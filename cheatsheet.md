@@ -1,22 +1,22 @@
 # Guía de Neovim — JEEM244
 
-Neovim es un editor modal: no funciona exactamente como VS Code. La configuración añade explorador, pestañas, búsqueda, terminal, LSP y paneles para acercarlo a un IDE.
+La configuración está pensada para que puedas trabajar sin llenar la pantalla de paneles. El archivo es el centro; las herramientas se abren solo cuando hacen falta.
 
 La tecla líder es **Espacio**. Pulsa Espacio y espera un momento: aparecerá el menú de atajos en español.
 
 ## 1. Abrir proyectos y archivos
 
-Desde PowerShell, entra a la carpeta de tu proyecto y ejecuta:
+Desde PowerShell:
 
-```powershell
+~~~powershell
 cd C:\ruta\del\proyecto
 nvim .
-```
+~~~
 
-- `nvim .`: abre el proyecto actual.
+- `nvim .`: abre el directorio como proyecto.
 - `nvim archivo.js`: abre directamente ese archivo.
-- Al iniciar sin archivo, aparece el explorador del directorio actual.
-- La pantalla Cyber-Lounge no aparece al iniciar. Se abre con `Espacio L` o `:Alpha`.
+- `nvim`: inicia con un búfer vacío.
+- No hay dashboard ni pantalla de bienvenida.
 
 ## 2. Explorador y búsqueda
 
@@ -114,7 +114,7 @@ El autocompletado aparece mientras escribes. Usa `Tab` y `Shift + Tab` para move
 | `Espacio db` | Activar punto de interrupción |
 | `Espacio du` | Mostrar / ocultar panel |
 
-La interfaz DAP ya está preparada, pero cada lenguaje necesita su adaptador de depuración. No basta con instalar el plugin.
+La interfaz DAP está preparada, pero cada lenguaje necesita su adaptador de depuración.
 
 ## 8. Ideas importantes de Vim
 
@@ -134,4 +134,4 @@ La interfaz DAP ya está preparada, pero cada lenguaje necesita su adaptador de 
 - `:LspInfo`: revisar servidores LSP activos.
 - `:messages`: consultar mensajes y errores recientes.
 
-No necesitas memorizar todo. Pulsa **Espacio**, espera el menú y elige el comando que necesitas.
+No necesitas memorizar todos los atajos. Pulsa **Espacio** y usa el menú contextual.
