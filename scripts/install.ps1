@@ -30,6 +30,10 @@ function Test-Requirements {
 
 Test-Requirements
 
+if (Get-Process -Name "nvim" -ErrorAction SilentlyContinue) {
+    throw "Cierra todas las ventanas de Neovim antes de instalar la configuración."
+}
+
 Write-Host "== JEEM244 Neovim / Cyber-Lounge ==" -ForegroundColor Cyan
 Write-Host "Configuración: $ConfigRoot"
 Write-Host "Rama: $Branch"
@@ -50,6 +54,11 @@ if ($LASTEXITCODE -ne 0) {
     throw "No se pudo clonar la rama $Branch."
 }
 
+$MigrationScript = Join-Path $RepoLocal "scripts\migrate-legacy-plugins.ps1"
+if (Test-Path $MigrationScript) {
+    & $MigrationScript
+}
+
 New-Item -ItemType Directory -Force -Path $ConfigRoot | Out-Null
 
 Get-ChildItem $RepoLocal -Force |
@@ -57,11 +66,6 @@ Get-ChildItem $RepoLocal -Force |
     ForEach-Object {
         Copy-Item $_.FullName -Destination $ConfigRoot -Recurse -Force
     }
-
-$MigrationScript = Join-Path $ConfigRoot "scripts\migrate-legacy-plugins.ps1"
-if (Test-Path $MigrationScript) {
-    & $MigrationScript
-}
 
 Write-Host ""
 Write-Host "Instalación copiada. Abre Neovim y ejecuta :Lazy sync." -ForegroundColor Green
