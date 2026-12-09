@@ -23,8 +23,8 @@ function Test-Requirements {
     }
 
     $Version = [version]$Matches[1]
-    if ($Version -lt [version]"0.11.3") {
-        throw "Se requiere Neovim 0.11.3 o superior para la versión actual de nvim-lspconfig. Detectado: $Version"
+    if ($Version -lt [version]"0.11.7") {
+        throw "Se requiere Neovim 0.11.3 o superior para la versión actual de nvim-dap y nvim-lspconfig. Detectado: $Version"
     }
 }
 
