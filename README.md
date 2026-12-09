@@ -1,60 +1,96 @@
-# JEEM244 Neovim Configuration
+# JEEM244 Neovim — Cyber-Lounge
 
-A manually managed Neovim IDE environment for Windows, built with Lua and native package loading.
+Configuración de Neovim para Windows, escrita en Lua y gestionada con lazy.nvim.
 
-## Goals
+## Diseño
 
-- Cyberpunk-inspired dark UI (electric blue and violet).
-- File explorer, fuzzy finder, integrated terminal and dashboard.
-- LSP, completion, snippets, Treesitter and diagnostics.
-- Git signs and an in-editor Git interface.
-- Manual plugin management; no Lazy.nvim.
+- TokyoNight Storm como tema principal: azul profundo con acentos cian y violeta.
+- Fondo opaco para conservar contraste; ventanas inactivas ligeramente atenuadas.
+- Bufferline sin iconos decorativos.
+- Lualine compacta: modo, rama Git, diagnósticos y posición.
+- Alpha funciona como lobby manual con Espacio + L; no reemplaza el inicio normal.
+- Cheatsheet accesible con Espacio + ?.
 
-## Requirements
+## Requisitos
 
-- Neovim (recommended: 0.10 or newer).
-- Git available in PATH.
-- PowerShell 7 recommended (Windows PowerShell 5.1 should also work).
-- Optional: ripgrep for Telescope live grep.
+- Neovim 0.11.3 o superior.
+- Git 2.19 o superior.
+- PowerShell.
+- Ripgrep para Telescope live_grep.
+- Un compilador C compatible para instalar los parsers de Treesitter si no hay binarios disponibles.
 
-## Install
+## Instalar en Windows
 
-Run from a PowerShell window:
+Desde PowerShell:
 
-```powershell
-git clone https://github.com/JEEM244/nvim-config.git "$env:TEMP\nvim-config"
-& "$env:TEMP\nvim-config\scripts\install.ps1"
-```
+    git clone --branch migrate/lazy-nvim https://github.com/JEEM244/nvim-config.git "$env:TEMP\nvim-config"
+    & "$env:TEMP\nvim-config\scripts\install.ps1" -Branch "migrate/lazy-nvim"
 
-The installer copies the configuration to `%LOCALAPPDATA%\nvim` and installs plugins as native packages under `site\pack\jeem\start`.
+El instalador crea un respaldo de la configuración anterior, copia los archivos y mueve los plugins nativos de site\pack a:
 
-## Update
+    %LOCALAPPDATA%\nvim\backup\site-pack-pre-lazy\
 
-```powershell
-& "$env:LOCALAPPDATA\nvim\scripts\update.ps1"
-```
+Los plugins antiguos se conservan ahí y dejan de formar parte de la ruta de carga.
 
-The update script creates a timestamped backup before replacing configuration files and fast-forwarding installed plugins.
+Abre Neovim y ejecuta:
 
-## Useful keymaps
+    :Lazy sync
 
-| Key | Action |
+Después revisa:
+
+    :checkhealth lazy
+    :checkhealth vim.lsp
+
+## Actualizar
+
+Desde la carpeta del repositorio:
+
+    & ".\scripts\update.ps1" -Branch "migrate/lazy-nvim"
+
+Luego abre Neovim y ejecuta:
+
+    :Lazy sync
+
+## Guardar el lockfile
+
+Cuando Lazy haya instalado los plugins y creado lazy-lock.json, desde la carpeta del repositorio ejecuta:
+
+    & ".\scripts\commit-lock.ps1"
+
+El script copia el lockfile generado en la configuración local al repositorio y crea el commit:
+
+    chore: lock lazy.nvim plugins
+
+## Atajos principales
+
+| Atajo | Acción |
 | --- | --- |
-| `Space e` | Toggle file explorer |
-| `Space ff` | Find files |
-| `Space fg` | Search project text |
-| `Space fb` | Find open buffers |
-| `Space t` | Floating terminal |
-| `Space th` | Horizontal terminal |
-| `Space tv` | Vertical terminal |
-| `Tab` / `Shift-Tab` | Next / previous buffer |
-| `gd` | Go to definition |
-| `K` | Hover documentation |
-| `Space ca` | Code action |
-| `Space rn` | Rename symbol |
+| Espacio + e | Explorador |
+| Espacio + ff | Buscar archivos |
+| Espacio + fg | Buscar texto del proyecto |
+| Espacio + fb | Buscar buffers |
+| Espacio + t | Terminal flotante |
+| Tab / Shift-Tab | Siguiente / anterior buffer |
+| gd | Ir a definición |
+| K | Documentación |
+| Espacio + L | Abrir Cyber-Lounge |
+| Espacio + ? | Abrir guía rápida |
 
-## Notes
+Los atajos existentes se conservan. Las dos últimas combinaciones son añadidos.
 
-Plugins are intentionally cloned directly into Neovim's native package directory. Add or remove plugin repositories in `scripts/install.ps1`; add their setup in `lua/plugins/`.
+## Estructura
 
-Language servers are a separate install step. The next configuration pass will wire Mason and the supported language servers to the languages installed on the machine.
+- init.lua: bootstrap de lazy.nvim y punto de entrada.
+- lua/core: opciones, atajos y autocmds.
+- lua/plugins: especificaciones divididas por área.
+- cheatsheet.txt: fuente de búsqueda para cheatsheet.nvim.
+- cheatsheet.md: guía legible para consulta rápida.
+- scripts: instalación, actualización, respaldo, migración de plugins y commit del lockfile.
+
+## Restaurar plugins antiguos
+
+Los plugins nativos anteriores están en:
+
+    %LOCALAPPDATA%\nvim\backup\site-pack-pre-lazy\
+
+Para restaurarlos manualmente, cierra Neovim y mueve las carpetas de plugins a su ubicación original dentro de site\pack\<paquete>\start\. No restaures plugins antiguos mientras Lazy esté gestionando los mismos plugins.
