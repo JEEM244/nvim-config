@@ -27,7 +27,7 @@ if ($VersionLine -notmatch 'NVIM v(\d+\.\d+\.\d+)') {
 }
 $Version = [version]$Matches[1]
 if ($Version -lt [version]"0.11.7") {
-    throw "Se requiere Neovim 0.11.3 o superior. Detectado: $Version"
+    throw "Se requiere Neovim 0.11.7 o superior. Detectado: $Version"
 }
 
 $BackupScript = Join-Path $PSScriptRoot "backup.ps1"
