@@ -1,37 +1,27 @@
-# JEEM244 — Neovim IDE
+# JEEM244 — Neovim
 
-Configuración de Neovim para Windows con enfoque de IDE: editor, explorador de proyecto, búsqueda, LSP, autocompletado, formateo, terminal, Git, diagnósticos y depuración. Los plugins se administran manualmente; no se usa Lazy.nvim.
+Configuración de Neovim para Windows con herramientas de programación integradas: búsqueda, explorador, LSP, autocompletado, formateo, terminal, Git, diagnósticos y depuración. Los plugins se administran manualmente; no se usa Lazy.nvim.
 
-## Cómo se comporta al iniciar
+## La idea de la interfaz
 
-- **No abre una pantalla de bienvenida automáticamente.**
-- Abre el explorador del proyecto a la izquierda.
-- Si inicias Neovim con un archivo, ese archivo permanece abierto en el editor.
-- Si ejecutas Neovim sin argumentos, muestra el explorador del directorio actual para que elijas qué abrir.
-- Cyber-Lounge solo se abre cuando ejecutas `:Alpha` o pulsas `Espacio` y luego `L`.
+No busca copiar VS Code. Mantiene el editor como centro, con una estética oscura propia en grafito y aqua. Las herramientas aparecen cuando las llamas, para no ocupar espacio ni interrumpir el trabajo.
 
-Para abrir un proyecto desde PowerShell:
-
-```powershell
-cd C:\ruta\de\tu\proyecto
-nvim .
-```
-
-Para abrir un archivo concreto:
-
-```powershell
-nvim .\src\archivo.js
-```
+- **No existe dashboard ni pantalla de bienvenida.**
+- `nvim archivo.js`: abre directamente ese archivo.
+- `nvim .`: abre el directorio como proyecto en el explorador.
+- `nvim` sin argumentos: inicia en un búfer vacío.
+- El explorador se muestra u oculta con **Espacio e**.
+- Pulsa **Espacio** y espera un instante para ver el menú de atajos en español.
 
 ## Herramientas incluidas
 
 | Herramienta | Para qué sirve |
 | --- | --- |
-| NvimTree | Explorar carpetas y archivos del proyecto |
+| NvimTree | Explorar carpetas y archivos cuando lo necesites |
 | Telescope | Buscar archivos, texto, buffers y comandos |
 | LSP + Mason | Autocompletado inteligente, definiciones, referencias y errores |
 | nvim-cmp + LuaSnip | Sugerencias y snippets |
-| Conform | Formatear código con herramientas externas o LSP |
+| Conform | Formatear código |
 | Trouble | Panel de errores, advertencias y símbolos |
 | Todo Comments | Encontrar TODO, FIXME, BUG y NOTE |
 | Indent Blankline | Guías visuales de indentación |
@@ -42,11 +32,12 @@ nvim .\src\archivo.js
 
 ## Atajos principales
 
-La tecla líder es **Espacio**. Pulsa Espacio y espera un instante para ver el menú contextual en español.
+La tecla líder es **Espacio**.
 
 | Atajo | Acción |
 | --- | --- |
 | `Espacio e` | Mostrar / ocultar explorador |
+| `Espacio o` | Enfocar explorador |
 | `Espacio ff` | Buscar archivo |
 | `Espacio fg` | Buscar texto en el proyecto |
 | `Espacio fb` | Cambiar de archivo abierto |
@@ -58,7 +49,6 @@ La tecla líder es **Espacio**. Pulsa Espacio y espera un instante para ver el m
 | `Espacio ca` | Acciones de código |
 | `Espacio gg` | Panel Git |
 | `Espacio ?` | Abrir la guía |
-| `Espacio L` | Abrir Cyber-Lounge |
 | `F5` | Iniciar / continuar depuración |
 | `F10` | Siguiente línea al depurar |
 | `F11` / `F12` | Entrar / salir de función |
@@ -69,16 +59,16 @@ Consulta [cheatsheet.md](cheatsheet.md) para aprender a usar el editor desde cer
 
 Instalar desde PowerShell:
 
-```powershell
+~~~powershell
 git clone https://github.com/JEEM244/nvim-config.git "$env:TEMP\nvim-config"
 & "$env:TEMP\nvim-config\scripts\install.ps1"
-```
+~~~
 
 Actualizar configuración y plugins:
 
-```powershell
+~~~powershell
 & "$env:LOCALAPPDATA\nvim\scripts\update.ps1"
-```
+~~~
 
 El actualizador crea una copia de seguridad, descarga la configuración y actualiza los plugins existentes. También instala los plugins nuevos declarados en `scripts/install.ps1`.
 
