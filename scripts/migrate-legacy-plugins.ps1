@@ -16,11 +16,12 @@ if (-not (Test-Path $PackRoot)) {
 }
 
 New-Item -ItemType Directory -Force -Path $BackupRoot | Out-Null
-$Moved = 0
+$script:Moved = 0
 
 Get-ChildItem $PackRoot -Directory | ForEach-Object {
+    $PackagePath = $_.FullName
     $PackageName = $_.Name
-    $StartRoot = Join-Path $_.FullName "start"
+    $StartRoot = Join-Path $PackagePath "start"
 
     if (-not (Test-Path $StartRoot)) {
         return
@@ -43,20 +44,20 @@ Get-ChildItem $PackRoot -Directory | ForEach-Object {
     }
 
     if (Test-Path $StartRoot) {
-        $Remaining = Get-ChildItem $StartRoot -Force
+        $Remaining = @(Get-ChildItem -LiteralPath $StartRoot -Force)
         if ($Remaining.Count -eq 0) {
             Remove-Item $StartRoot -Force
         }
     }
 
-    if (Test-Path $_.FullName) {
-        $RemainingPackage = Get-ChildItem $_.FullName -Force
+    if (Test-Path $PackagePath) {
+        $RemainingPackage = @(Get-ChildItem -LiteralPath $PackagePath -Force)
         if ($RemainingPackage.Count -eq 0) {
-            Remove-Item $_.FullName -Force
+            Remove-Item $PackagePath -Force
         }
     }
 }
 
 Write-Host ""
-Write-Host "Plugins antiguos movidos: $Moved" -ForegroundColor Green
+Write-Host "Plugins antiguos movidos: $script:Moved" -ForegroundColor Green
 Write-Host "Respaldo: $BackupRoot" -ForegroundColor Green
