@@ -69,7 +69,7 @@ Consulta cheatsheet.md para aprender a usar el editor desde cero.
 
 ## Requisitos
 
-- Neovim 0.11.3 o superior.
+- Neovim 0.11.7 o superior.
 - Git disponible en PATH.
 - PowerShell.
 - ripgrep para buscar texto con Telescope.
