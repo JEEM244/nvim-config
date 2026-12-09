@@ -87,5 +87,5 @@ El actualizador crea una copia de seguridad, descarga la configuración y actual
 - Neovim 0.11 recomendado (0.10 mantiene compatibilidad en la configuración LSP).
 - Git y PowerShell disponibles en PATH.
 - ripgrep recomendado para buscar texto con Telescope.
-- Los formateadores (Prettier, Stylua, Black, PHP-CS-Fixer y CSharpier) deben estar instalados para usarlos.
+- Mason instala automáticamente Prettier, Stylua, Black y PHP-CS-Fixer. CSharpier requiere instalación/configuración manual si trabajas con C#.
 - La depuración necesita configurar el adaptador DAP correspondiente al lenguaje.
