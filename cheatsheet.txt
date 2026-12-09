@@ -1,0 +1,48 @@
+## Inicio @start
+Abrir Cyber-Lounge | <leader>L
+Abrir guía rápida | <leader>?
+Guardar archivo | <leader>w
+Salir de Neovim | <leader>Q
+
+## Navegación @files
+Buscar archivos | <leader>ff
+Buscar texto del proyecto | <leader>fg
+Buscar buffers abiertos | <leader>fb
+Archivos recientes | <leader>fr
+Abrir o cerrar explorador | <leader>e
+Enfocar explorador | <leader>o
+
+## Buffers @buffers
+Siguiente buffer | <Tab>
+Buffer anterior | <S-Tab>
+Cerrar buffer | <leader>bd
+Fijar o desfijar buffer | <leader>bp
+
+## Ventanas @windows
+Dividir verticalmente | <leader>sv
+Dividir horizontalmente | <leader>sh
+Moverse entre ventanas | <C-h> / <C-j> / <C-k> / <C-l>
+
+## Terminal @terminal
+Terminal flotante | <leader>t
+Terminal horizontal | <leader>th
+Terminal vertical | <leader>tv
+Salir del modo terminal | <Esc><Esc>
+
+## Código y LSP @lsp
+Ir a definición | gd
+Ver documentación | K
+Buscar referencias | gr
+Renombrar símbolo | <leader>rn
+Acción de código | <leader>ca
+Mostrar diagnóstico | <leader>d
+Diagnóstico anterior o siguiente | [d / ]d
+
+## Git @git
+Abrir interfaz Git | <leader>gg
+
+## Lazy @plugins
+Abrir gestor de plugins | :Lazy
+Sincronizar plugins | :Lazy sync
+Revisar salud de Lazy | :checkhealth lazy
+Revisar salud de LSP | :checkhealth vim.lsp
