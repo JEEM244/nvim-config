@@ -1,12 +1,13 @@
--- Explorador de proyecto.
+-- Explorador de proyecto: disponible bajo demanda, nunca invade el arranque.
 local tree_ok, tree = pcall(require, "nvim-tree")
 if tree_ok then
     tree.setup({
         hijack_cursor = true,
+        hijack_netrw = true,
         sync_root_with_cwd = true,
         respect_buf_cwd = true,
         update_focused_file = { enable = true, update_root = false },
-        view = { width = 34, side = "left", preserve_window_proportions = true },
+        view = { width = 32, side = "left", preserve_window_proportions = true },
         renderer = {
             root_folder_label = ":~:s?$?/…?",
             highlight_git = true,
@@ -25,24 +26,6 @@ if tree_ok then
         git = { enable = true, ignore = false },
         diagnostics = { enable = true, show_on_dirs = true, icons = { hint = "󰌵", info = "", warning = "", error = "" } },
         actions = { open_file = { quit_on_open = false, resize_window = true } },
-    })
-
-    local tree_api = require("nvim-tree.api")
-
-    -- Al iniciar, mostrar el proyecto; nunca abrir el dashboard automáticamente.
-    local group = vim.api.nvim_create_augroup("JEEM244ProjectExplorer", { clear = true })
-    vim.api.nvim_create_autocmd("VimEnter", {
-        group = group,
-        once = true,
-        callback = function()
-            vim.schedule(function()
-                if vim.fn.argc() > 0 then
-                    pcall(tree_api.tree.open, { find_file = true, focus = false })
-                else
-                    pcall(tree_api.tree.open, { focus = false })
-                end
-            end)
-        end,
     })
 end
 
